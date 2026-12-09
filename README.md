@@ -2,6 +2,8 @@
 
 A responsive React + TypeScript web application for monitoring, filtering, sorting, adding, and deleting orbital satellite telemetry records.
 
+**Live Demo:** [https://satellite-telemetry-frontend.vercel.app/](https://satellite-telemetry-frontend.vercel.app/)
+
 ## Purpose & Approach
 
 Designed as the operator dashboard for the **Space Ground Software — Satellite Telemetry** scenario, this application provides a real-time mission-control interface over satellite health and orbital parameters (`satelliteId`, `timestamp`, `altitude`, `velocity`, and `status`).
