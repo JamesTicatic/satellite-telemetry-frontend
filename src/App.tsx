@@ -6,6 +6,10 @@ import { TelemetryTable } from './components/TelemetryTable';
 import { getApiBaseUrl } from './config/env';
 import { useTelemetry } from './hooks/useTelemetry';
 import { TelemetryApiClient } from './services/telemetryApi';
+import {
+  downloadTelemetryCsv,
+  downloadTelemetryJson,
+} from './utils/exportTelemetry';
 
 export interface AppProps {
   client?: TelemetryApiClient;
@@ -132,6 +136,8 @@ export const App: React.FC<AppProps> = ({ client }) => {
               onFiltersChange={setFilters}
               onClear={clearFilters}
               onRefresh={() => void refresh()}
+              onExportCsv={() => downloadTelemetryCsv(visibleEntries)}
+              onExportJson={() => downloadTelemetryJson(visibleEntries)}
             />
 
             <TelemetryTable

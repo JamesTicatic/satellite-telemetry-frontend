@@ -10,6 +10,8 @@ interface FilterBarProps {
   onFiltersChange: (next: TelemetryFilters) => void;
   onClear: () => void;
   onRefresh: () => void;
+  onExportCsv?: () => void;
+  onExportJson?: () => void;
 }
 
 const DEFAULT_STATUSES = ['healthy', 'warning', 'critical'];
@@ -23,6 +25,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onFiltersChange,
   onClear,
   onRefresh,
+  onExportCsv,
+  onExportJson,
 }) => {
   const statusOptions = Array.from(
     new Set([...DEFAULT_STATUSES, ...availableStatuses.map((s) => s.toLowerCase())])
@@ -77,6 +81,26 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         {hasActiveFilters && (
           <button type="button" className="btn btn--ghost btn--sm" onClick={onClear}>
             Clear Filters
+          </button>
+        )}
+        {onExportCsv && (
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={onExportCsv}
+            disabled={visibleCount === 0}
+          >
+            Export CSV
+          </button>
+        )}
+        {onExportJson && (
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={onExportJson}
+            disabled={visibleCount === 0}
+          >
+            Export JSON
           </button>
         )}
         <button
