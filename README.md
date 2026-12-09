@@ -32,9 +32,10 @@ Designed as the operator dashboard for the **Space Ground Software — Satellite
 - **Telemetry Data Table**: Displays `Satellite ID`, `Timestamp (UTC)`, `Altitude (km)`, `Velocity (km/s)`, `Health Status` badge, and row-level `Delete` action.
 - **Column Sorting (Bonus)**: Sort ascending or descending by `Timestamp`, `Altitude`, `Velocity`, or `Satellite ID`.
 - **Filtering**: Filter records by `Satellite ID` substring/exact match and `Health Status` (`All`, `healthy`, `warning`, `critical`).
+- **CSV & JSON Export**: One-click export of the currently filtered and sorted telemetry view to CSV (with spreadsheet formula-injection protection) or JSON.
 - **Validated Ingestion Form**: Add new telemetry entries with inline field validation before dispatching API requests.
 - **Loading & Error Handling (Bonus)**: Accessible loading spinner during asynchronous fetches and actionable error banners with `Retry` / fallback controls if the backend is unreachable.
-- **Automated Unit & Component Tests (Bonus)**: Jest + React Testing Library suite covering validation rules, form submission/errors, table sorting/filtering, CRUD actions, and API failure states.
+- **Automated Unit & Component Tests (Bonus)**: Jest + React Testing Library suite covering validation rules, CSV/JSON export, form submission/errors, table sorting/filtering, CRUD actions, and API failure states.
 
 ---
 

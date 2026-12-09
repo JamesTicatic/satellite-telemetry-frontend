@@ -157,4 +157,27 @@ describe('Satellite Telemetry Dashboard App', () => {
     expect(await screen.findByText('ALPHA-01')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
+
+  it('enables Export CSV and Export JSON buttons when rows exist and disables them when empty', async () => {
+    const user = userEvent.setup();
+    const client = new MockTelemetryClient({
+      initialEntries: SAMPLE_ENTRIES,
+      latencyMs: 0,
+      useStorage: false,
+    });
+
+    render(<App client={client} />);
+    await screen.findByText('ALPHA-01');
+
+    const exportCsvBtn = screen.getByRole('button', { name: /Export CSV/i });
+    const exportJsonBtn = screen.getByRole('button', { name: /Export JSON/i });
+
+    expect(exportCsvBtn).toBeEnabled();
+    expect(exportJsonBtn).toBeEnabled();
+
+    await user.type(screen.getByLabelText(/Filter Satellite ID/i), 'NO-MATCH-SAT');
+
+    expect(exportCsvBtn).toBeDisabled();
+    expect(exportJsonBtn).toBeDisabled();
+  });
 });
